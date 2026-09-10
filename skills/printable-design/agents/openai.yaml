@@ -1,0 +1,4 @@
+interface:
+  display_name: "Printable Design"
+  short_description: "Parametric 3D models with verified print exports"
+  default_prompt: "Use $printable-design to turn my dimensions and reference into an editable 3D model, validated STL, and a verified slicer project."

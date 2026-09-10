@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.validation/
+dist/
+*.stl
+*.3mf
+*.gcode

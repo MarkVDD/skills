@@ -8,6 +8,7 @@ instructions and, where useful, supporting scripts and references.
 | Skill | Description |
 |---|---|
 | [printable-design](skills/printable-design/README.md) | Create parametric 3D-printable models with geometry validation and verified slicer exports. |
+| [makerworld-listing](skills/makerworld-listing/README.md) | Prepare concise listing copy and a compact download page for an existing 3MF. |
 
 ## Install
 

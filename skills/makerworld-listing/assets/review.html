@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} - listing</title>
+<style>
+:root { color-scheme:light; --paper:#eef2f4; --ink:#26323c; --muted:#576671; --line:#ccd6dd; --accent:#305c79; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Segoe UI",Arial,sans-serif; }
+main { max-width:900px; margin:24px auto; padding:0 20px; }
+header { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:12px; }
+h1 { font-size:20px; font-weight:600; margin:0; }
+.small,summary { color:var(--muted); font-size:14px; }
+.list { background:#fff; border:1px solid var(--line); border-radius:6px; }
+.row { display:grid; grid-template-columns:90px minmax(0,1fr) 64px; gap:16px; padding:16px; border-bottom:1px solid var(--line); align-items:start; }
+.row:last-child { border-bottom:0; }
+.label { color:var(--muted); font-size:15px; padding-top:4px; }
+.value { min-width:0; margin:3px 0 0; overflow-wrap:anywhere; }
+.description { white-space:pre-wrap; margin:3px 0 0; font:inherit; }
+.copy-button { border:1px solid var(--line); border-radius:4px; background:#f8fafb; color:var(--accent); padding:5px 10px; font:600 14px "Segoe UI",sans-serif; cursor:pointer; }
+.copy-button:hover { background:var(--paper); }
+a { color:var(--accent); text-underline-offset:3px; }
+button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid #e2b547; outline-offset:3px; }
+.file-list { list-style:none; margin:0; padding:0; }
+.file-list li { overflow-wrap:anywhere; }
+.file-list span { display:block; color:var(--muted); font-size:14px; }
+#copy-status { min-height:18px; margin:6px 0; }
+@media(max-width:560px) { main{margin:12px auto;padding:0 12px;} .row{grid-template-columns:minmax(0,1fr) 64px;gap:8px;padding:12px;} .label{grid-column:1;grid-row:1;} .copy-button{grid-column:2;grid-row:1;} .value{grid-column:1 / -1;grid-row:2;} header{flex-wrap:wrap;gap:4px;} }
+</style>
+</head>
+<body>
+<main>
+<header><h1>MakerWorld listing</h1></header>
+<div class="list">
+<section class="row" aria-label="Title"><span class="label">Title</span><p class="value">{{TITLE}}</p><button class="copy-button" type="button" data-copy-source="title-copy" aria-label="Copy title">Copy</button><textarea id="title-copy" hidden>{{TITLE}}</textarea></section>
+<section class="row" aria-label="Description"><span class="label">Description</span><div class="value description">{{COPY}}</div><button class="copy-button" type="button" data-copy-source="listing-copy" aria-label="Copy description">Copy</button><textarea id="listing-copy" hidden>{{COPY}}</textarea></section>
+<section class="row" aria-label="Tags"><span class="label">Tags</span><p class="value">{{TAGS_COPY}}</p><button class="copy-button" type="button" data-copy-source="tags-copy" aria-label="Copy tags">Copy</button><textarea id="tags-copy" hidden>{{TAGS_COPY}}</textarea></section>
+<section class="row" aria-label="Model file"><span class="label">Model file</span><div class="value"><a href="{{MODEL_URL}}" download>{{MODEL_NAME}}</a></div></section>
+</div>
+<p id="copy-status" class="small" role="status" aria-live="polite"></p>
+</main>
+<script>
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return;
+  } catch {
+    // Local files and browser permissions may prevent Clipboard API access.
+  }
+  const previous = document.activeElement;
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.style.position = 'fixed';
+  field.style.opacity = '0';
+  document.body.appendChild(field);
+  try {
+    field.select();
+    if (!document.execCommand('copy')) throw new Error('Copy failed');
+  } finally {
+    field.remove();
+    previous?.focus({preventScroll: true});
+  }
+}
+for (const button of document.querySelectorAll('[data-copy-source]')) {
+  button.addEventListener('click', async () => {
+    const status = document.getElementById('copy-status');
+    const label = {'title-copy': 'Title', 'tags-copy': 'Tags', 'listing-copy': 'Description'}[button.dataset.copySource];
+    try {
+      await copyText(document.getElementById(button.dataset.copySource).value);
+      status.textContent = label + ' copied.';
+    } catch {
+      status.textContent = 'Could not copy. Select the text and copy it manually.';
+    }
+  });
+}
+</script>
+</body>
+</html>

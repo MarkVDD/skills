@@ -9,6 +9,7 @@ instructions and, where useful, supporting scripts and references.
 |---|---|
 | [printable-design](skills/printable-design/README.md) | Create parametric 3D-printable models with geometry validation and verified slicer exports. |
 | [makerworld-listing](skills/makerworld-listing/README.md) | Prepare concise listing copy and a compact download page for an existing 3MF. |
+| [herdr-team](skills/herdr-team/README.md) | Run a lead plus up to four Claude Code workers in the Herdr Windows app, one git worktree per lane. |
 
 ## Install
 
